@@ -39,13 +39,15 @@ ecm_qt_export_logging_category(
     EXPORT KIO
 )
 
+target_include_directories(kiod_kpasswdserver ${KDE_INSTALL_INCLUDEDIR}/KWindowSystem)
+
 target_link_libraries(kiod_kpasswdserver
    KF6::DBusAddons    # KDED Module
    ${DBUS_LIB}
    KF6::KIOCore
    KF6::WidgetsAddons # KPasswordDialog
    KF6::I18n
-   KF6::WindowSystem
+   KF6WindowSystem
    ${WALLET_LIB}
 )
 

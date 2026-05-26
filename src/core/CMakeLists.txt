@@ -185,10 +185,14 @@ target_include_directories(KF6KIOCore INTERFACE
     "$<INSTALL_INTERFACE:${KDE_INSTALL_INCLUDEDIR_KF}/KIOCore>"
     "$<INSTALL_INTERFACE:${KDE_INSTALL_INCLUDEDIR_KF}/KIO>"
 )
+target_include_directories(KF6KIOCore 
+	                      PUBLIC
+			         ${KDE_INSTALL_INCLUDEDIR_KF}/KCoreAddons
+)
 
 target_link_libraries(KF6KIOCore
 PUBLIC
- KF6::CoreAddons   # KJob
+ KF6CoreAddons   # KJob
  Qt6::Network
 PRIVATE
  Qt6::Xml # davjob.cpp uses QDom

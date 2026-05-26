@@ -69,22 +69,26 @@ add_feature_info(DESIGNERPLUGIN ${BUILD_DESIGNERPLUGIN} "Build plugin for Qt Des
 option(USE_FTPD_WSGIDAV_UNITTEST "Use ftpd Ruby Gem (for ftptest) and wsgidav Python module (for webdavtest) in unittests. Note that this is a temporary option that will be removed when distros add those packages in their repos." OFF)
 
 find_package(KF6Config ${KF_DEP_VERSION} REQUIRED)
-find_package(KF6CoreAddons ${KF_DEP_VERSION} REQUIRED)
+#find_package(KF6CoreAddons ${KF_DEP_VERSION} REQUIRED)
+find_package(SonicFrameworksCoreAddons ${KF_DEP_VERSION} REQUIRED)
 find_package(KF6I18n ${KF_DEP_VERSION} REQUIRED)
 find_package(KF6Service ${KF_DEP_VERSION} REQUIRED)
-find_package(KF6DocTools ${KF_DEP_VERSION})
+#find_package(KF6DocTools ${KF_DEP_VERSION})
+find_package(SonicFrameworksDocTools ${KF_DEP_VERSION})
 find_package(KF6Solid ${KF_DEP_VERSION} REQUIRED) # for kio_trash
 if (NOT ANDROID)
     find_package(KF6Crash ${KF_DEP_VERSION} REQUIRED)
 endif()
 
 if (NOT KIOCORE_ONLY)
-    find_package(KF6WindowSystem ${KF_DEP_VERSION} REQUIRED)
+	#    find_package(KF6WindowSystem ${KF_DEP_VERSION} REQUIRED)
+	find_package(SonicFramekworksWindowSystem ${KF_DEP_VERSION} REQUIRED)
     if (NOT KIOGUI_ONLY)
         find_package(KF6Bookmarks ${KF_DEP_VERSION} REQUIRED)
         find_package(KF6ColorScheme ${KF_DEP_VERSION} REQUIRED)
         find_package(KF6Completion ${KF_DEP_VERSION} REQUIRED)
-        find_package(KF6GuiAddons ${KF_DEP_VERSION} REQUIRED)
+	#        find_package(KF6GuiAddons ${KF_DEP_VERSION} REQUIRED)
+	find_package(SonicFrameworksGuiAddons ${KF_DEP_VERSION} REQUIRED)
         find_package(KF6IconThemes ${KF_DEP_VERSION} REQUIRED)
         find_package(KF6ItemViews ${KF_DEP_VERSION} REQUIRED)
         find_package(KF6JobWidgets ${KF_DEP_VERSION} REQUIRED)
@@ -183,25 +187,25 @@ endif()
 add_subdirectory(templates)
 
 # create a Config.cmake and a ConfigVersion.cmake file and install them
-set(CMAKECONFIG_INSTALL_DIR "${KDE_INSTALL_CMAKEPACKAGEDIR}/KF6KIO")
+set(CMAKECONFIG_INSTALL_DIR "${KDE_INSTALL_CMAKEPACKAGEDIR}/SonicFrameworksIO")
 
 include(CMakePackageConfigHelpers)
 
 configure_package_config_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/KF6KIOConfig.cmake.in"
-  "${CMAKE_CURRENT_BINARY_DIR}/KF6KIOConfig.cmake"
+	"${CMAKE_CURRENT_SOURCE_DIR}/SonicFrameworksIOConfig.cmake.in"
+	"${CMAKE_CURRENT_BINARY_DIR}/SonicFrameworksIOConfig.cmake"
   PATH_VARS KDE_INSTALL_DBUSINTERFACEDIR
   INSTALL_DESTINATION  ${CMAKECONFIG_INSTALL_DIR}
 )
 
 install(FILES
-  "${CMAKE_CURRENT_BINARY_DIR}/KF6KIOConfig.cmake"
-  "${CMAKE_CURRENT_BINARY_DIR}/KF6KIOConfigVersion.cmake"
+	"${CMAKE_CURRENT_BINARY_DIR}/SonicFrameworksIOConfig.cmake"
+	"${CMAKE_CURRENT_BINARY_DIR}/SonicFrameworksIOConfigVersion.cmake"
   DESTINATION "${CMAKECONFIG_INSTALL_DIR}"
   COMPONENT Devel
 )
 
-install(EXPORT KF6KIOTargets DESTINATION "${CMAKECONFIG_INSTALL_DIR}" FILE KF6KIOTargets.cmake NAMESPACE KF6:: )
+install(EXPORT KF6KIOTargets DESTINATION "${CMAKECONFIG_INSTALL_DIR}" FILE SonicFrameworksIOTargets.cmake NAMESPACE KF6:: )
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/src/kio_version.h
         DESTINATION ${KDE_INSTALL_INCLUDEDIR_KF}/KIO COMPONENT Devel)

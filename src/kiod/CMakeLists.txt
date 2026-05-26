@@ -20,10 +20,13 @@ ecm_qt_export_logging_category(
     EXPORT KIO
 )
 
-target_link_libraries(kiod6
+target_include_directories(kiod ${KDE_INSTALL_INCLUDEDIR}/KCoreAddons)
+
+target_link_libraries(kiod6 
+
    KF6::KIOCore     # ksslcertificatemanager
    KF6::DBusAddons  # kdedmodule
-   KF6::CoreAddons  # kpluginfactory
+   KF6CoreAddons  # kpluginfactory
    KF6::Crash
    Qt6::Network
    ${DBUS_LIB}

@@ -32,13 +32,15 @@ target_sources(kio_help PRIVATE
     xslt_help.cpp
 )
 
+target_include_directories(kio_help ${KDE_INSTALL_INCLUDEDIR_KF}/KDocTools)
+
 target_link_libraries(kio_help
    Qt6::Gui # QTextDocument
    Qt6::Network
    KF6::I18n
    KF6::Archive
    KF6::KIOCore
-   KF6::DocTools
+   KF6DocTools
    LibXml2::LibXml2
    LibXslt::LibExslt
 )
@@ -55,12 +57,14 @@ target_sources(kio_ghelp PRIVATE
     xslt_help.cpp
 )
 
+target_include_directories(kio_ghelp ${KDE_INSTALL_INCLUDEDIR_KF}/KDocTools)
+
 target_link_libraries(kio_ghelp
    Qt6::Gui # QTextDocument
    KF6::I18n
    KF6::Archive
    KF6::KIOCore
-   KF6::DocTools
+   KF6DocTools
    Qt6::Network
    LibXml2::LibXml2
    LibXslt::LibExslt

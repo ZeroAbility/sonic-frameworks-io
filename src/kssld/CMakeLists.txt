@@ -9,12 +9,14 @@ target_sources(kssld PRIVATE
     kssld.cpp
 )
 
+target_include_directories(kssld PRIVATE ${KDE_INSTALL_INCLUDEDIR_KF}/KCoreAddons)
+
 target_link_libraries(kssld
 PUBLIC
    KF6::KIOCore     # ksslcertificatemanager
    KF6::DBusAddons # kdedmodule
 PRIVATE
-   KF6::CoreAddons  # kpluginfactory
+   KF6CoreAddons  # kpluginfactory
    KF6::ConfigCore
    Qt6::Network
    ${DBUS_LIB}

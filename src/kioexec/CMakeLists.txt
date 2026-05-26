@@ -39,12 +39,14 @@ target_sources(kioexec PRIVATE
 
 configure_file(config-kioexec.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-kioexec.h)
 
+target_include_directories(kioexec ${KDE_INSTALL_INCLUDEDIR_KF}/KWindowSystem)
+
 target_link_libraries(kioexec
     Qt6::Widgets
     KF6::I18n
     KF6::KIOWidgets    # KRun
     KF6::WidgetsAddons # KMessageBox
-    KF6::WindowSystem  # KStartupInfo
+    KF6WindowSystem  # KStartupInfo
     KF6::DBusAddons    # KDBusService
  )
 

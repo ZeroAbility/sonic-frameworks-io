@@ -100,6 +100,11 @@ ecm_generate_export_header(KF6KIOFileWidgets
 
 target_include_directories(KF6KIOFileWidgets INTERFACE "$<INSTALL_INTERFACE:${KDE_INSTALL_INCLUDEDIR_KF}/KIOFileWidgets>")
 
+target_include_directories(KF6KIOFileWidgets
+	                      PRIVATE
+			         ${KDE_INSTALL_INCLUDEDIR_KF}/KGuiAddons
+)
+
 target_link_libraries(KF6KIOFileWidgets
   PUBLIC
     KF6::KIOWidgets
@@ -107,7 +112,7 @@ target_link_libraries(KF6KIOFileWidgets
     KF6::ItemViews     # kdirsortfilterproxymodel
     KF6::Solid         # KFilePlacesModel/KFilePlacesView
   PRIVATE
-    KF6::GuiAddons    # KIconUtils
+    KF6GuiAddons    # KIconUtils
     KF6::IconThemes   # KIconLoader
     KF6::IconWidgets   # KIconButton
     KF6::I18n

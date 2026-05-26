@@ -109,6 +109,12 @@ ecm_generate_export_header(KF6KIOWidgets
 
 target_include_directories(KF6KIOWidgets INTERFACE "$<INSTALL_INTERFACE:${KDE_INSTALL_INCLUDEDIR_KF}/KIOWidgets>")
 
+target_include_directories(KF6KIOWidgets
+                              PRIVATE
+			         ${KDE_INSTALL_INCLUDEDIR_KF}/KGuiAddons
+				 ${KDE_INSTALL_INCLUDEDIR_KF}/KWindowSystem
+)
+
 target_link_libraries(KF6KIOWidgets
   PUBLIC
     KF6::KIOGui
@@ -122,10 +128,10 @@ target_link_libraries(KF6KIOWidgets
     Qt6::Concurrent
     KF6::I18n
     KF6::ConfigGui
-    KF6::GuiAddons # KIconUtils
+    KF6GuiAddons # KIconUtils
     KF6::IconThemes   # KIconLoader
     KF6::IconWidgets  # KIconButton
-    KF6::WindowSystem # KStartupInfo
+    KF6WindowSystem # KStartupInfo
     KF6::ColorScheme
     Qt6::GuiPrivate
 )
